@@ -24,6 +24,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# The docs site has 200+ pages with live previews: give its build room.
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+
 jobs:
   # The github-pages environment only accepts deploys from main. A new tag
   # therefore starts a deploy of main, which rebuilds every tagged version.

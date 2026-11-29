@@ -118,6 +118,7 @@ async function writeLlmsTxt(): Promise<void> {
     ['Dark mode', 'guide/dark-mode', 'Color modes, saving the choice and a toggle.'],
     ['Translations', 'guide/i18n', 'window.Bootcn.messages and plurals for announced texts.'],
     ['Animations', 'guide/animations', 'Motion tokens, reduced motion and your own transitions.'],
+    ['Emails', 'guide/emails', 'HTML emails: sending them, dark mode and testing in mail clients.'],
     ['Laravel', 'guide/laravel', 'Blade views, asset paths, Vite and Livewire.'],
     [
       'React',

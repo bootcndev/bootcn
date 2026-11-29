@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "email-reset-password",
+  "type": "registry:block",
+  "title": "Reset password email",
+  "description": "A password reset email: the button, the link to copy when buttons are blocked, when it expires and what to do if you did not ask for it.",
+  "version": "1.0.0",
+  "added": "0.47.0",
+  "categories": ["email"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": []
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "email-reset-password.html",
+      "target": "email-reset-password.html",
+      "type": "registry:component"
+    }
+  ]
+}

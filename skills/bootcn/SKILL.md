@@ -1,6 +1,6 @@
 ---
 name: bootcn
-description: Build Bootstrap 5.3 interfaces with Bootcn, the copy-paste library of accessible components, blocks and page templates in plain HTML, CSS and vanilla JavaScript, with React and Vue components. Use when the user works on a Bootstrap, plain HTML, PHP, Laravel (Blade), React or Vue project and wants UI such as dialogs, data tables, forms, dashboards, charts, chat, AI agent screens (approvals, tool calls, run timelines, token usage, MCP servers), calendars or full pages, mentions Bootcn or bootcn.dev, or has a bootcn.json in the project.
+description: Build Bootstrap 5.3 interfaces with Bootcn, the copy-paste library of accessible components, blocks and page templates in plain HTML, CSS and vanilla JavaScript, with React and Vue components. Use when the user works on a Bootstrap, plain HTML, PHP, Laravel (Blade), React or Vue project and wants UI such as dialogs, data tables, forms, dashboards, charts, chat, AI agent screens (approvals, tool calls, run timelines, token usage, MCP servers), HTML emails (welcome, verify, reset password, receipt, invoice, digest), calendars or full pages, mentions Bootcn or bootcn.dev, or has a bootcn.json in the project.
 ---
 
 # Bootcn
@@ -91,7 +91,10 @@ npx bootcn@latest add dialog data-table
 - Put user-provided text in the DOM with `textContent`, never `innerHTML`.
 - Translate texts the scripts announce with `window.Bootcn.messages`
   (see https://bootcn.dev/guide/i18n).
-- Do not add a JavaScript framework to make an item work. In React and Vue,
+- Do not add a JavaScript framework to make an item work.
+- Email blocks (`email-*`) are whole documents for mail clients: keep their
+  layout tables, inline styles and `bootcn-email__*` classes, and never add
+  Bootstrap, external stylesheets or scripts to them. In React and Vue,
   start the item's script in `useEffect` or `onMounted` (as the installed
   components do) so server rendering keeps working.
 

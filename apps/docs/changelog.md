@@ -10,6 +10,19 @@ each published version stays available under `/v/<version>/`) and the **CLI**
 
 ## Registry
 
+### 0.47.0
+
+Emails: welcome, verify email, reset password, receipt, invoice and a weekly
+digest.
+
+- Whole HTML documents for mail clients: layout tables and inline styles
+  that hold up in Outlook, a 600px column that narrows on phones, a hidden
+  preview line and dark mode where the client supports it.
+- No Bootstrap and no JavaScript in the files; each one stands alone.
+- Real text, one heading, data tables with headers for receipts and
+  invoices, and 4.5:1 contrast in light and dark.
+- A new guide on sending and testing them.
+
 ### 0.46.0
 
 AI agents: the screens around an agent at work.

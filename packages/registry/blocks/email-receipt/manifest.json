@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "email-receipt",
+  "type": "registry:block",
+  "title": "Receipt email",
+  "description": "An order receipt: the items in a real table with quantities and amounts, the totals, payment method and delivery address.",
+  "version": "1.0.0",
+  "added": "0.47.0",
+  "categories": ["email"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": []
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "email-receipt.html",
+      "target": "email-receipt.html",
+      "type": "registry:component"
+    }
+  ]
+}

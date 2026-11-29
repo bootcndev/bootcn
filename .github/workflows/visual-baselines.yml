@@ -13,6 +13,10 @@ concurrency:
   group: visual-baselines
   cancel-in-progress: true
 
+# The docs site has 200+ pages with live previews: give its build room.
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+
 jobs:
   update:
     runs-on: ubuntu-latest

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "email-invoice",
+  "type": "registry:block",
+  "title": "Invoice email",
+  "description": "An invoice email: number, issue and due dates, line items with the total due, a Pay button and the PDF link.",
+  "version": "1.0.0",
+  "added": "0.47.0",
+  "categories": ["email"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": []
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "email-invoice.html",
+      "target": "email-invoice.html",
+      "type": "registry:component"
+    }
+  ]
+}

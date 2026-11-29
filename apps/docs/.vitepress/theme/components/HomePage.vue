@@ -37,42 +37,43 @@ const showcase = [
 const latest = [
   [
     {
+      name: 'email-receipt',
+      kind: 'blocks',
+      title: 'Receipt email',
+      text: 'An order receipt for mail clients, with a real table of items, light and dark.',
+    },
+    {
       name: 'agent-session',
       kind: 'blocks',
       title: 'Agent session',
       text: 'An AI agent at work: its run, tool calls, plan and token usage. Approve the refund.',
     },
-    {
-      name: 'mcp-servers',
-      kind: 'components',
-      title: 'MCP servers',
-      text: 'The tools your agent can use, with status, sign-in and reconnect.',
-    },
   ],
   [
+    {
+      name: 'email-welcome',
+      kind: 'blocks',
+      title: 'Welcome email',
+      text: 'A greeting, three first steps and a button, built to hold up in Outlook.',
+    },
     {
       name: 'approval-request',
       kind: 'components',
       title: 'Approval request',
       text: 'A person approves, always allows or denies what the agent wants to do.',
     },
-    {
-      name: 'token-usage',
-      kind: 'components',
-      title: 'Token usage',
-      text: 'The context window by input, output and cached tokens, and the cost.',
-    },
   ],
 ];
 
 const alsoNew = [
-  { text: 'Tool call', href: '/components/tool-call' },
-  { text: 'Agent run', href: '/components/agent-run' },
-  { text: 'Agent plan', href: '/components/agent-plan' },
+  { text: 'Verify email', href: '/blocks/email-verify' },
+  { text: 'Reset password email', href: '/blocks/email-reset-password' },
+  { text: 'Invoice email', href: '/blocks/email-invoice' },
+  { text: 'Weekly digest email', href: '/blocks/email-digest' },
+  { text: 'Sending emails', href: '/guide/emails' },
+  { text: 'MCP servers', href: '/components/mcp-servers' },
+  { text: 'Token usage', href: '/components/token-usage' },
   { text: 'React components (20)', href: '/guide/react' },
-  { text: 'Vue components (20)', href: '/guide/vue' },
-  { text: 'Aurora background', href: '/components/aurora' },
-  { text: 'Event calendar', href: '/blocks/event-calendar' },
 ];
 
 const live = [
@@ -146,7 +147,7 @@ const features = [
       />
       <a class="bootcn-landing__pill" :href="withBase('/changelog')">
         <span class="bootcn-landing__pill-tag">New</span>
-        AI agents: approvals, tool calls, plans and token usage
+        Emails: welcome, receipt, invoice and more, light and dark
         <span aria-hidden="true">→</span>
       </a>
       <h1 id="bootcn-landing-title" class="bootcn-landing__title">
@@ -217,8 +218,8 @@ const features = [
       <div class="bootcn-landing__heading">
         <h2 id="bootcn-landing-new">New in Bootcn</h2>
         <p>
-          The screens around AI agents: what they do, what they plan, what they cost and what they
-          need a person to approve. Plus 20 React and Vue components.
+          HTML emails that hold up in Outlook and switch to dark mode, next to the screens around AI
+          agents: approvals, tool calls, plans and token usage.
         </p>
       </div>
       <div class="bootcn-landing__new">

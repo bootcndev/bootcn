@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "email-welcome",
+  "type": "registry:block",
+  "title": "Welcome email",
+  "description": "A welcome email: a greeting, three first steps and a button to the app, light and dark.",
+  "version": "1.0.0",
+  "added": "0.47.0",
+  "categories": ["email"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": []
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "email-welcome.html",
+      "target": "email-welcome.html",
+      "type": "registry:component"
+    }
+  ]
+}

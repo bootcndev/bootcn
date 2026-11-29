@@ -232,6 +232,7 @@ export default defineConfig({
           { text: 'Right to left', link: '/guide/rtl' },
           { text: 'Translations', link: '/guide/i18n' },
           { text: 'Animations', link: '/guide/animations' },
+          { text: 'Emails', link: '/guide/emails' },
           { text: 'AI assistants (MCP)', link: '/guide/mcp' },
         ],
       },

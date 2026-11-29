@@ -164,6 +164,7 @@ const GROUPS: Record<Kind, [label: string, categories: string[]][]> = {
     ['Marketing', ['marketing']],
     ['Charts', ['charts']],
     ['AI', ['ai']],
+    ['Email', ['email']],
   ],
   templates: [['Templates', []]],
 };

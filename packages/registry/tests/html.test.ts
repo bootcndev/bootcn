@@ -27,6 +27,24 @@ const htmlvalidate = new HtmlValidate({
   },
 });
 
+/**
+ * Emails are whole documents for mail clients: Outlook still needs the
+ * table attributes (width, cellpadding, bgcolor…) that HTML5 calls obsolete.
+ */
+const emailvalidate = new HtmlValidate({
+  extends: ['html-validate:recommended'],
+  rules: {
+    'no-inline-style': 'off',
+    'doctype-style': 'off',
+    'void-style': 'off',
+    'no-deprecated-attr': 'off',
+    // Mail clients know role="presentation" better than role="none", and
+    // rows straight in <table> are the usual email markup.
+    'presentation-role-style': 'off',
+    'prefer-tbody': 'off',
+  },
+});
+
 function wrapSnippet(snippet: string): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Component snippet</title></head><body>${snippet}</body></html>`;
 }
@@ -59,15 +77,18 @@ describe('component and block HTML', () => {
     const items = await itemDirs();
     expect(items.length).toBeGreaterThan(20);
     for (const { name, dir } of items) {
+      const snippet = await readFile(resolve(dir, `${name}.html`), 'utf8');
+      const isEmail = /^<!doctype html>/i.test(snippet);
       const preview = await readFile(resolve(dir, 'preview.html'), 'utf8');
-      const previewReport = await htmlvalidate.validateString(preview, `${name}/preview.html`);
+      const previewReport = await (isEmail ? emailvalidate : htmlvalidate).validateString(
+        preview,
+        `${name}/preview.html`,
+      );
       expect(previewReport.valid, describeReport(previewReport)).toBe(true);
 
-      const snippet = await readFile(resolve(dir, `${name}.html`), 'utf8');
-      const snippetReport = await htmlvalidate.validateString(
-        wrapSnippet(snippet),
-        `${name}/${name}.html`,
-      );
+      const snippetReport = isEmail
+        ? await emailvalidate.validateString(snippet, `${name}/${name}.html`)
+        : await htmlvalidate.validateString(wrapSnippet(snippet), `${name}/${name}.html`);
       expect(snippetReport.valid, describeReport(snippetReport)).toBe(true);
     }
   }, 60_000); // hundreds of files: well past the 5 s default on CI
