@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "approval-request",
+  "type": "registry:ui",
+  "title": "Approval request",
+  "description": "A card that asks a person to approve what an AI agent wants to do: the action, its risk and details, an expiry, and Approve, Always allow or Deny.",
+  "version": "1.0.0",
+  "added": "0.46.0",
+  "categories": ["ai"],
+  "dependencies": [],
+  "registryDependencies": ["button"],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": ["Bootstrap CSS"]
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "approval-request.html",
+      "target": "approval-request.html",
+      "type": "registry:component"
+    },
+    {
+      "path": "approval-request.css",
+      "target": "approval-request.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "approval-request.js",
+      "target": "approval-request.js",
+      "type": "registry:script"
+    }
+  ]
+}

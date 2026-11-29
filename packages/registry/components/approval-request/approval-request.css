@@ -1,0 +1,146 @@
+.bootcn-approval {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+  padding: 1rem 1.125rem;
+  border: var(--bootcn-border-width) solid var(--bootcn-border-color);
+  border-radius: var(--bootcn-radius-lg);
+  background-color: var(--bootcn-background);
+  box-shadow: var(--bootcn-shadow-sm);
+  color: var(--bootcn-foreground);
+  font-size: 0.875rem;
+}
+
+.bootcn-approval[data-risk='high'] {
+  border-color: color-mix(in srgb, var(--bootcn-destructive) 35%, var(--bootcn-border-color));
+}
+
+.bootcn-approval__header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.bootcn-approval__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--bootcn-radius);
+  background-color: var(--bootcn-muted);
+  color: var(--bootcn-foreground);
+}
+
+.bootcn-approval[data-risk='high'] .bootcn-approval__icon {
+  background-color: var(--bootcn-destructive-subtle);
+  color: var(--bootcn-destructive-text);
+}
+
+.bootcn-approval__overline {
+  margin: 0;
+  color: var(--bootcn-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.bootcn-approval__title {
+  margin: 0.125rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bootcn-approval__description {
+  margin: 0;
+  color: var(--bootcn-muted-foreground);
+}
+
+.bootcn-approval__warning {
+  margin: 0;
+  color: var(--bootcn-destructive-text);
+  font-weight: 500;
+}
+
+.bootcn-approval__details {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--bootcn-radius);
+  background-color: var(--bootcn-muted);
+}
+
+.bootcn-approval__details > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.bootcn-approval__details dt {
+  color: var(--bootcn-muted-foreground);
+  font-weight: 400;
+}
+
+.bootcn-approval__details dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.bootcn-approval__details code {
+  color: inherit;
+  font-size: 0.8125rem;
+}
+
+.bootcn-approval__expiry {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0;
+  color: var(--bootcn-muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.bootcn-approval__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.bootcn-approval__result {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0;
+  font-weight: 500;
+  outline: 0;
+}
+
+.bootcn-approval__result:focus-visible {
+  border-radius: var(--bootcn-radius-sm);
+  box-shadow: var(--bootcn-focus-ring);
+}
+
+.bootcn-approval__result[hidden] {
+  display: none;
+}
+
+.bootcn-approval[data-status='approved'] .bootcn-approval__result,
+.bootcn-approval[data-status='always'] .bootcn-approval__result {
+  color: var(--bootcn-success-text);
+}
+
+.bootcn-approval[data-status='denied'] .bootcn-approval__result {
+  color: var(--bootcn-destructive-text);
+}
+
+/* Decided or expired: the question is answered, the buttons go. */
+.bootcn-approval:not([data-status='pending'])[data-status] .bootcn-approval__actions,
+.bootcn-approval:not([data-status='pending'])[data-status] .bootcn-approval__expiry {
+  display: none;
+}

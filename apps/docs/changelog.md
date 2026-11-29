@@ -10,6 +10,22 @@ each published version stays available under `/v/<version>/`) and the **CLI**
 
 ## Registry
 
+### 0.46.0
+
+AI agents: the screens around an agent at work.
+
+- Approval request: approve once, always allow or deny an action, with its
+  risk, details and expiry.
+- Tool call: each tool the agent calls, running, done or failed, with its
+  time, input and output.
+- Agent run: a live timeline of thoughts, tool calls, messages and waits,
+  with Stop.
+- Agent plan: the steps, their state and the progress.
+- Token usage: the context window by input, output and cached tokens, and
+  the cost.
+- MCP servers: status, tools, a switch per server, Sign in and Reconnect.
+- The agent session block puts them together.
+
 ### 0.45.0
 
 Seven more React and Vue components, 20 in all.

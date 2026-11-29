@@ -28,6 +28,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Make every screenshot again
+        env:
+          VISUAL_UPDATE: '1'
         run: |
           rm -rf tests/visual/__screenshots__
           pnpm exec playwright test --config tests/visual/playwright.config.ts --update-snapshots=all

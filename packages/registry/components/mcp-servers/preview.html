@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootcn MCP servers preview</title>
+    <script>
+      // Preview theme: ?theme=dark|light, else the docs page around the frame, else light.
+      (function () {
+        var theme = new URLSearchParams(location.search).get('theme');
+        if (!theme) {
+          try {
+            theme =
+              window.parent !== window &&
+              window.parent.document.documentElement.classList.contains('dark')
+                ? 'dark'
+                : 'light';
+          } catch (error) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.setAttribute('data-bs-theme', theme === 'dark' ? 'dark' : 'light');
+        // ?dir=rtl: right to left, with Bootstrap's RTL stylesheet.
+        if (new URLSearchParams(location.search).get('dir') === 'rtl') {
+          document.documentElement.setAttribute('dir', 'rtl');
+          new MutationObserver(function (records, observer) {
+            var link = document.querySelector('link[href*="bootstrap.min.css"]');
+            if (!link) return;
+            link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+            observer.disconnect();
+          }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+      })();
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="../../themes/tokens/tokens.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="../switch/switch.css" />
+    <link rel="stylesheet" href="mcp-servers.css" />
+  </head>
+  <body>
+    <main class="container py-4">
+      <h1 class="h4 mb-4">MCP servers</h1>
+      <section class="bootcn-mcp" data-bootcn-mcp aria-labelledby="bootcn-mcp-title">
+        <header class="bootcn-mcp__header">
+          <h2 class="bootcn-mcp__title" id="bootcn-mcp-title">MCP servers</h2>
+          <p class="bootcn-mcp__description">Tools your agent can use.</p>
+        </header>
+        <ul class="bootcn-mcp__list">
+          <li class="bootcn-mcp__server" data-status="connected" data-bootcn-mcp-server="docs">
+            <span class="bootcn-mcp__logo" aria-hidden="true">DS</span>
+            <div class="bootcn-mcp__info">
+              <p class="bootcn-mcp__name" id="bootcn-mcp-docs">Docs search</p>
+              <p class="bootcn-mcp__url">https://docs.example.com/mcp</p>
+              <details class="bootcn-mcp__tools">
+                <summary>3 tools</summary>
+                <ul>
+                  <li><code>search_docs</code></li>
+                  <li><code>get_page</code></li>
+                  <li><code>list_sections</code></li>
+                </ul>
+              </details>
+            </div>
+            <div class="bootcn-mcp__side">
+              <span class="bootcn-mcp__status" data-bootcn-mcp-status>Connected</span>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__sign-in"
+                data-bootcn-mcp-action="sign-in"
+                aria-describedby="bootcn-mcp-docs"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__reconnect"
+                data-bootcn-mcp-action="reconnect"
+                aria-describedby="bootcn-mcp-docs"
+              >
+                Reconnect
+              </button>
+              <div class="form-check form-switch bootcn-switch bootcn-mcp__switch">
+                <input
+                  class="form-check-input bootcn-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="bootcn-mcp-docs"
+                  data-bootcn-mcp-toggle
+                  checked
+                />
+              </div>
+            </div>
+          </li>
+          <li class="bootcn-mcp__server" data-status="auth" data-bootcn-mcp-server="tracker">
+            <span class="bootcn-mcp__logo" aria-hidden="true">IT</span>
+            <div class="bootcn-mcp__info">
+              <p class="bootcn-mcp__name" id="bootcn-mcp-tracker">Issue tracker</p>
+              <p class="bootcn-mcp__url">https://tracker.example.com/mcp</p>
+              <details class="bootcn-mcp__tools">
+                <summary>4 tools</summary>
+                <ul>
+                  <li><code>create_issue</code></li>
+                  <li><code>search_issues</code></li>
+                  <li><code>update_issue</code></li>
+                  <li><code>add_comment</code></li>
+                </ul>
+              </details>
+            </div>
+            <div class="bootcn-mcp__side">
+              <span class="bootcn-mcp__status" data-bootcn-mcp-status>Needs sign-in</span>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__sign-in"
+                data-bootcn-mcp-action="sign-in"
+                aria-describedby="bootcn-mcp-tracker"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__reconnect"
+                data-bootcn-mcp-action="reconnect"
+                aria-describedby="bootcn-mcp-tracker"
+              >
+                Reconnect
+              </button>
+              <div class="form-check form-switch bootcn-switch bootcn-mcp__switch">
+                <input
+                  class="form-check-input bootcn-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="bootcn-mcp-tracker"
+                  data-bootcn-mcp-toggle
+                  checked
+                />
+              </div>
+            </div>
+          </li>
+          <li class="bootcn-mcp__server" data-status="connected" data-bootcn-mcp-server="postgres">
+            <span class="bootcn-mcp__logo" aria-hidden="true">PG</span>
+            <div class="bootcn-mcp__info">
+              <p class="bootcn-mcp__name" id="bootcn-mcp-postgres">Postgres</p>
+              <p class="bootcn-mcp__url">npx mcp-server-postgres</p>
+              <details class="bootcn-mcp__tools">
+                <summary>4 tools</summary>
+                <ul>
+                  <li><code>query</code></li>
+                  <li><code>list_tables</code></li>
+                  <li><code>describe_table</code></li>
+                  <li><code>explain</code></li>
+                </ul>
+              </details>
+            </div>
+            <div class="bootcn-mcp__side">
+              <span class="bootcn-mcp__status" data-bootcn-mcp-status>Connected</span>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__sign-in"
+                data-bootcn-mcp-action="sign-in"
+                aria-describedby="bootcn-mcp-postgres"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__reconnect"
+                data-bootcn-mcp-action="reconnect"
+                aria-describedby="bootcn-mcp-postgres"
+              >
+                Reconnect
+              </button>
+              <div class="form-check form-switch bootcn-switch bootcn-mcp__switch">
+                <input
+                  class="form-check-input bootcn-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="bootcn-mcp-postgres"
+                  data-bootcn-mcp-toggle
+                  checked
+                />
+              </div>
+            </div>
+          </li>
+          <li class="bootcn-mcp__server" data-status="error" data-bootcn-mcp-server="errors">
+            <span class="bootcn-mcp__logo" aria-hidden="true">EM</span>
+            <div class="bootcn-mcp__info">
+              <p class="bootcn-mcp__name" id="bootcn-mcp-errors">Error monitor</p>
+              <p class="bootcn-mcp__url">https://errors.example.com/mcp</p>
+              <details class="bootcn-mcp__tools">
+                <summary>2 tools</summary>
+                <ul>
+                  <li><code>list_issues</code></li>
+                  <li><code>get_event</code></li>
+                </ul>
+              </details>
+            </div>
+            <div class="bootcn-mcp__side">
+              <span class="bootcn-mcp__status" data-bootcn-mcp-status>Error: timed out</span>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__sign-in"
+                data-bootcn-mcp-action="sign-in"
+                aria-describedby="bootcn-mcp-errors"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__reconnect"
+                data-bootcn-mcp-action="reconnect"
+                aria-describedby="bootcn-mcp-errors"
+              >
+                Reconnect
+              </button>
+              <div class="form-check form-switch bootcn-switch bootcn-mcp__switch">
+                <input
+                  class="form-check-input bootcn-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="bootcn-mcp-errors"
+                  data-bootcn-mcp-toggle
+                  checked
+                />
+              </div>
+            </div>
+          </li>
+          <li class="bootcn-mcp__server" data-status="off" data-bootcn-mcp-server="design">
+            <span class="bootcn-mcp__logo" aria-hidden="true">DF</span>
+            <div class="bootcn-mcp__info">
+              <p class="bootcn-mcp__name" id="bootcn-mcp-design">Design files</p>
+              <p class="bootcn-mcp__url">https://design.example.com/mcp</p>
+              <details class="bootcn-mcp__tools">
+                <summary>2 tools</summary>
+                <ul>
+                  <li><code>get_file</code></li>
+                  <li><code>export_frame</code></li>
+                </ul>
+              </details>
+            </div>
+            <div class="bootcn-mcp__side">
+              <span class="bootcn-mcp__status" data-bootcn-mcp-status>Off</span>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__sign-in"
+                data-bootcn-mcp-action="sign-in"
+                aria-describedby="bootcn-mcp-design"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                class="btn bootcn-button bootcn-button--outline bootcn-button--sm bootcn-mcp__reconnect"
+                data-bootcn-mcp-action="reconnect"
+                aria-describedby="bootcn-mcp-design"
+              >
+                Reconnect
+              </button>
+              <div class="form-check form-switch bootcn-switch bootcn-mcp__switch">
+                <input
+                  class="form-check-input bootcn-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="bootcn-mcp-design"
+                  data-bootcn-mcp-toggle
+                />
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p class="visually-hidden" role="status" data-bootcn-mcp-announce></p>
+      </section>
+    </main>
+    <script src="mcp-servers.js"></script>
+    <script>
+      // Demo only: your code connects the server, then calls setStatus().
+      document.addEventListener('bootcn:mcp:toggle', (event) => {
+        if (!event.detail.enabled) return;
+        const server = event.target;
+        setTimeout(() => Bootcn.mcpServers.setStatus(server, 'connected'), 800);
+      });
+      document.addEventListener('bootcn:mcp:reconnect', (event) => {
+        const server = event.target;
+        setTimeout(() => Bootcn.mcpServers.setStatus(server, 'connected'), 800);
+      });
+    </script>
+  </body>
+</html>

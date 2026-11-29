@@ -42,6 +42,9 @@ The screenshots are made on Linux, where CI runs: fonts render differently on
 macOS and Windows, so the tests skip there (set `VISUAL_ANY_OS=1` to run them
 anyway, for example to check that a preview is stable).
 
+A new component or block has no screenshot yet, so its tests are skipped
+until the baselines are made again.
+
 When a change is meant to look different, run the **Update visual baselines**
 workflow from the Actions tab. It makes every screenshot again and pushes them
 to the `visual-baselines` branch: look at the changed images in its commit,

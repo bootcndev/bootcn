@@ -1,0 +1,30 @@
+.bootcn-agent-session {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.bootcn-agent-session .bootcn-agent-run {
+  max-width: none;
+}
+
+.bootcn-agent-session .bootcn-approval,
+.bootcn-agent-session .bootcn-tool-call {
+  max-width: 30rem;
+}
+
+.bootcn-agent-session__aside {
+  display: grid;
+  gap: 1rem;
+}
+
+.bootcn-agent-session__aside > * {
+  max-width: none;
+}
+
+@media (min-width: 992px) {
+  .bootcn-agent-session {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}

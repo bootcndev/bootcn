@@ -1,0 +1,105 @@
+<article
+  class="bootcn-approval"
+  data-bootcn-approval
+  data-risk="high"
+  aria-labelledby="bootcn-approval-title"
+  aria-describedby="bootcn-approval-description"
+>
+  <header class="bootcn-approval__header">
+    <span class="bootcn-approval__icon" aria-hidden="true">
+      <svg
+        class="bootcn-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </svg>
+    </span>
+    <div>
+      <p class="bootcn-approval__overline">Support agent · Payments</p>
+      <h2 class="bootcn-approval__title" id="bootcn-approval-title">
+        Refund €240.00 to a customer?
+      </h2>
+    </div>
+  </header>
+  <p class="bootcn-approval__description" id="bootcn-approval-description">
+    The agent wants to refund order #10482 in full. The customer reported a damaged item.
+  </p>
+  <p class="bootcn-approval__warning">Refunds can't be undone.</p>
+  <dl class="bootcn-approval__details">
+    <div>
+      <dt>Tool</dt>
+      <dd><code>payments.refund</code></dd>
+    </div>
+    <div>
+      <dt>Amount</dt>
+      <dd>€240.00</dd>
+    </div>
+    <div>
+      <dt>Order</dt>
+      <dd>#10482</dd>
+    </div>
+  </dl>
+  <p class="bootcn-approval__expiry" data-bootcn-approval-expiry>
+    <svg
+      class="bootcn-icon"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2 2" />
+      <path d="M10 2h4" />
+    </svg>
+    Expires in 9 minutes
+  </p>
+  <div class="bootcn-approval__actions" data-bootcn-approval-actions>
+    <button
+      type="button"
+      class="btn bootcn-button bootcn-button--outline bootcn-button--sm"
+      data-bootcn-approval-action="deny"
+    >
+      Deny
+    </button>
+    <button
+      type="button"
+      class="btn bootcn-button bootcn-button--ghost bootcn-button--sm"
+      data-bootcn-approval-action="always"
+    >
+      Always allow
+    </button>
+    <button
+      type="button"
+      class="btn bootcn-button bootcn-button--default bootcn-button--sm"
+      data-bootcn-approval-action="once"
+    >
+      Approve
+    </button>
+  </div>
+  <p
+    class="bootcn-approval__result"
+    role="status"
+    tabindex="-1"
+    data-bootcn-approval-result
+    hidden
+  ></p>
+</article>

@@ -1,0 +1,194 @@
+.bootcn-agent-run {
+  --bootcn-agent-run-marker: 1.5rem;
+
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  padding: 1rem 1.125rem;
+  border: var(--bootcn-border-width) solid var(--bootcn-border-color);
+  border-radius: var(--bootcn-radius-lg);
+  background-color: var(--bootcn-background);
+  color: var(--bootcn-foreground);
+  font-size: 0.875rem;
+}
+
+.bootcn-agent-run__header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.bootcn-agent-run__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bootcn-agent-run__meta {
+  margin: 0.125rem 0 0;
+  color: var(--bootcn-muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bootcn-agent-run__state {
+  font-weight: 500;
+}
+
+.bootcn-agent-run[data-status='running'] .bootcn-agent-run__state {
+  color: var(--bs-primary-text-emphasis);
+}
+
+.bootcn-agent-run[data-status='done'] .bootcn-agent-run__state {
+  color: var(--bootcn-success-text);
+}
+
+.bootcn-agent-run[data-status='failed'] .bootcn-agent-run__state {
+  color: var(--bootcn-destructive-text);
+}
+
+.bootcn-agent-run:not([data-status='running']) [data-bootcn-agent-run-stop] {
+  display: none;
+}
+
+.bootcn-agent-run__steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bootcn-agent-run__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--bootcn-agent-run-marker) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+.bootcn-agent-run__step:last-child {
+  padding-bottom: 0;
+}
+
+/* The line between markers. */
+.bootcn-agent-run__step:not(:last-child)::before {
+  position: absolute;
+  inset-block: calc(var(--bootcn-agent-run-marker) + 0.25rem) 0.25rem;
+  inset-inline-start: calc(var(--bootcn-agent-run-marker) / 2 - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--bootcn-border-color);
+  content: '';
+}
+
+.bootcn-agent-run__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bootcn-agent-run-marker);
+  height: var(--bootcn-agent-run-marker);
+  border-radius: 50%;
+  background-color: var(--bootcn-muted);
+  color: var(--bootcn-muted-foreground);
+}
+
+/* Each kind of step has its icon (mask, so it takes the marker's colour). */
+.bootcn-agent-run__marker::before {
+  width: 0.875rem;
+  height: 0.875rem;
+  background-color: currentColor;
+  content: '';
+  mask: var(--bootcn-agent-run-icon) center / contain no-repeat;
+  --bootcn-agent-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E");
+}
+
+.bootcn-agent-run__step[data-kind='thought'] .bootcn-agent-run__marker::before {
+  --bootcn-agent-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z'/%3E%3C/svg%3E");
+}
+
+.bootcn-agent-run__step[data-kind='tool'] .bootcn-agent-run__marker::before {
+  --bootcn-agent-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z'/%3E%3C/svg%3E");
+}
+
+.bootcn-agent-run__step[data-kind='message'] .bootcn-agent-run__marker::before {
+  --bootcn-agent-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+}
+
+.bootcn-agent-run__step[data-kind='waiting'] .bootcn-agent-run__marker::before {
+  --bootcn-agent-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 9v6M14 9v6'/%3E%3C/svg%3E");
+}
+
+.bootcn-agent-run__step[data-status='done'] .bootcn-agent-run__marker {
+  background-color: color-mix(in srgb, var(--bootcn-success-text) 14%, transparent);
+  color: var(--bootcn-success-text);
+}
+
+.bootcn-agent-run__step[data-status='running'] .bootcn-agent-run__marker {
+  background-color: color-mix(in srgb, var(--bootcn-primary) 12%, transparent);
+  color: var(--bootcn-foreground);
+  box-shadow:
+    0 0 0 2px var(--bootcn-background),
+    0 0 0 4px color-mix(in srgb, var(--bootcn-primary) 30%, transparent);
+  animation: bootcn-agent-run-pulse 1.6s ease-in-out infinite;
+}
+
+.bootcn-agent-run__step[data-status='failed'] .bootcn-agent-run__marker {
+  background-color: var(--bootcn-destructive-subtle);
+  color: var(--bootcn-destructive-text);
+}
+
+.bootcn-agent-run__step[data-status='pending'] .bootcn-agent-run__content {
+  color: var(--bootcn-muted-foreground);
+}
+
+.bootcn-agent-run__content {
+  min-width: 0;
+  padding-top: 0.125rem;
+}
+
+.bootcn-agent-run__step-title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.bootcn-agent-run__detail {
+  margin: 0.125rem 0 0;
+  color: var(--bootcn-muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.bootcn-agent-run__detail:empty {
+  display: none;
+}
+
+.bootcn-agent-run__detail code {
+  color: inherit;
+  font-size: 0.8125rem;
+}
+
+/* Other components (a tool call, an approval) can sit inside a step. */
+.bootcn-agent-run__content > :not(p, .visually-hidden) {
+  margin-top: 0.5rem;
+}
+
+.bootcn-agent-run__time {
+  padding-top: 0.125rem;
+  color: var(--bootcn-muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bootcn-agent-run-pulse {
+  50% {
+    box-shadow:
+      0 0 0 2px var(--bootcn-background),
+      0 0 0 6px color-mix(in srgb, var(--bootcn-primary) 12%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bootcn-agent-run__step[data-status='running'] .bootcn-agent-run__marker {
+    animation: none;
+  }
+}

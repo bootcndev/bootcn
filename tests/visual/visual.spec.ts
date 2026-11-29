@@ -5,7 +5,7 @@
  * baselines" workflow. Elsewhere (macOS, Windows) fonts render differently,
  * so the tests only run on Linux unless VISUAL_ANY_OS=1.
  */
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,6 +36,13 @@ test.skip(
 for (const { kind, name } of previews) {
   for (const variant of variants) {
     test(`${kind}/${name} ${variant.id}`, async ({ page }) => {
+      // A new item has no baseline until the "Update visual baselines"
+      // workflow makes one: skip it rather than fail every pull request.
+      test.skip(
+        !process.env.VISUAL_UPDATE &&
+          !existsSync(resolve(here, '__screenshots__', kind, `${name}-${variant.id}.png`)),
+        'no baseline yet: run the Update visual baselines workflow',
+      );
       // The same moment every run: today, clocks and relative times stay put.
       await page.clock.setFixedTime(new Date('2026-12-10T10:15:00+01:00'));
       await openPreview(page, name, kind, variant.query);

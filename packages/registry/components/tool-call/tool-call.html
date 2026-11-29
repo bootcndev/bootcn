@@ -1,0 +1,157 @@
+<div class="bootcn-tool-call-list">
+  <div class="bootcn-tool-call" data-bootcn-tool-call data-status="done">
+    <button
+      type="button"
+      class="bootcn-tool-call__header"
+      aria-expanded="false"
+      aria-controls="bootcn-tool-call-search"
+    >
+      <span class="bootcn-tool-call__status" aria-hidden="true">
+        <span class="bootcn-tool-call__spinner"></span>
+        <svg
+          class="bootcn-icon bootcn-tool-call__done"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <svg
+          class="bootcn-icon bootcn-tool-call__failed"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </span>
+      <span class="bootcn-tool-call__label">
+        <span class="bootcn-tool-call__name">search_orders</span>
+        <span class="bootcn-tool-call__summary">Found order #10482</span>
+      </span>
+      <span class="visually-hidden" data-bootcn-tool-call-state>Done</span>
+      <span class="bootcn-tool-call__time" data-bootcn-tool-call-time>0.8 s</span>
+      <svg
+        class="bootcn-icon bootcn-tool-call__chevron"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+    <div class="bootcn-tool-call__body" id="bootcn-tool-call-search" hidden>
+      <p class="bootcn-tool-call__heading">Input</p>
+      <pre
+        class="bootcn-tool-call__code"
+        tabindex="0"
+      ><code>{ "customer": "ken99@example.com", "limit": 5 }</code></pre>
+      <p class="bootcn-tool-call__heading">Output</p>
+      <pre
+        class="bootcn-tool-call__code"
+        tabindex="0"
+        data-bootcn-tool-call-output
+      ><code>{ "order": "#10482", "total": 240.0, "status": "delivered" }</code></pre>
+    </div>
+  </div>
+
+  <div class="bootcn-tool-call" data-bootcn-tool-call data-status="running">
+    <button
+      type="button"
+      class="bootcn-tool-call__header"
+      aria-expanded="false"
+      aria-controls="bootcn-tool-call-refund"
+    >
+      <span class="bootcn-tool-call__status" aria-hidden="true">
+        <span class="bootcn-tool-call__spinner"></span>
+        <svg
+          class="bootcn-icon bootcn-tool-call__done"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <svg
+          class="bootcn-icon bootcn-tool-call__failed"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </span>
+      <span class="bootcn-tool-call__label">
+        <span class="bootcn-tool-call__name">payments.refund</span>
+        <span class="bootcn-tool-call__summary">Refunding €240.00</span>
+      </span>
+      <span class="visually-hidden" data-bootcn-tool-call-state>Running</span>
+      <span class="bootcn-tool-call__time" data-bootcn-tool-call-time></span>
+      <svg
+        class="bootcn-icon bootcn-tool-call__chevron"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+    <div class="bootcn-tool-call__body" id="bootcn-tool-call-refund" hidden>
+      <p class="bootcn-tool-call__heading">Input</p>
+      <pre
+        class="bootcn-tool-call__code"
+        tabindex="0"
+      ><code>{ "order": "#10482", "amount": 240.0, "currency": "EUR" }</code></pre>
+      <p class="bootcn-tool-call__heading">Output</p>
+      <pre
+        class="bootcn-tool-call__code"
+        tabindex="0"
+        data-bootcn-tool-call-output
+      ><code>Waiting for the result…</code></pre>
+    </div>
+  </div>
+</div>

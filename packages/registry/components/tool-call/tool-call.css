@@ -1,0 +1,165 @@
+.bootcn-tool-call-list {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 36rem;
+}
+
+.bootcn-tool-call {
+  border: var(--bootcn-border-width) solid var(--bootcn-border-color);
+  border-radius: var(--bootcn-radius-lg);
+  background-color: var(--bootcn-background);
+  color: var(--bootcn-foreground);
+  font-size: 0.875rem;
+}
+
+.bootcn-tool-call__header {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+
+.bootcn-tool-call__header:hover {
+  background-color: var(--bootcn-muted);
+}
+
+.bootcn-tool-call__header:focus-visible {
+  outline: 0;
+  box-shadow: var(--bootcn-focus-ring);
+}
+
+.bootcn-tool-call__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--bootcn-muted);
+  color: var(--bootcn-muted-foreground);
+}
+
+.bootcn-tool-call__spinner,
+.bootcn-tool-call__done,
+.bootcn-tool-call__failed {
+  display: none;
+}
+
+.bootcn-tool-call[data-status='running'] .bootcn-tool-call__spinner {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: bootcn-tool-call-spin 0.8s linear infinite;
+}
+
+.bootcn-tool-call[data-status='done'] .bootcn-tool-call__status {
+  background-color: color-mix(in srgb, var(--bootcn-success-text) 14%, transparent);
+  color: var(--bootcn-success-text);
+}
+
+.bootcn-tool-call[data-status='done'] .bootcn-tool-call__done,
+.bootcn-tool-call[data-status='failed'] .bootcn-tool-call__failed {
+  display: block;
+}
+
+.bootcn-tool-call[data-status='failed'] .bootcn-tool-call__status {
+  background-color: var(--bootcn-destructive-subtle);
+  color: var(--bootcn-destructive-text);
+}
+
+.bootcn-tool-call__label {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.625rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.bootcn-tool-call__name {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.bootcn-tool-call__summary,
+.bootcn-tool-call__time {
+  color: var(--bootcn-muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.bootcn-tool-call__time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bootcn-tool-call__chevron {
+  flex: none;
+  color: var(--bootcn-muted-foreground);
+  transition: transform var(--bootcn-transition-duration) var(--bootcn-transition-timing);
+}
+
+.bootcn-tool-call__header[aria-expanded='true'] .bootcn-tool-call__chevron {
+  transform: rotate(180deg);
+}
+
+.bootcn-tool-call__body {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem 0.75rem;
+}
+
+.bootcn-tool-call__body[hidden] {
+  display: none;
+}
+
+.bootcn-tool-call__heading {
+  margin: 0.25rem 0 0;
+  color: var(--bootcn-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.bootcn-tool-call__code {
+  margin: 0;
+  padding: 0.5rem 0.625rem;
+  overflow-x: auto;
+  border-radius: var(--bootcn-radius);
+  background-color: var(--bootcn-muted);
+  color: var(--bootcn-foreground);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bootcn-tool-call__code:focus-visible {
+  outline: 0;
+  box-shadow: var(--bootcn-focus-ring);
+}
+
+.bootcn-tool-call[data-status='failed'] [data-bootcn-tool-call-output] {
+  color: var(--bootcn-destructive-text);
+}
+
+@keyframes bootcn-tool-call-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bootcn-tool-call[data-status='running'] .bootcn-tool-call__spinner {
+    animation-duration: 3s;
+  }
+}

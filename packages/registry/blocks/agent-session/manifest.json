@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "agent-session",
+  "type": "registry:block",
+  "title": "Agent session",
+  "description": "An AI agent at work: the run timeline with its tool calls and an approval request, next to the plan and the token usage. Approving plays the rest of the run.",
+  "version": "1.0.0",
+  "added": "0.46.0",
+  "categories": ["ai"],
+  "dependencies": [],
+  "registryDependencies": [
+    "agent-run",
+    "tool-call",
+    "approval-request",
+    "agent-plan",
+    "token-usage",
+    "button"
+  ],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": ["Bootstrap CSS"]
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "agent-session.html",
+      "target": "agent-session.html",
+      "type": "registry:component"
+    },
+    {
+      "path": "agent-session.css",
+      "target": "agent-session.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "agent-session.js",
+      "target": "agent-session.js",
+      "type": "registry:script"
+    }
+  ]
+}

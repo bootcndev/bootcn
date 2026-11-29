@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "agent-plan",
+  "type": "registry:ui",
+  "title": "Agent plan",
+  "description": "The steps an AI agent plans to take, with done, in progress, to do, failed and skipped, and a progress bar.",
+  "version": "1.0.0",
+  "added": "0.46.0",
+  "categories": ["ai"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": ["Bootstrap CSS"]
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "agent-plan.html",
+      "target": "agent-plan.html",
+      "type": "registry:component"
+    },
+    {
+      "path": "agent-plan.css",
+      "target": "agent-plan.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "agent-plan.js",
+      "target": "agent-plan.js",
+      "type": "registry:script"
+    }
+  ]
+}

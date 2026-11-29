@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "token-usage",
+  "type": "registry:ui",
+  "title": "Token usage",
+  "description": "How much of the context window a conversation uses, split into input, output and cached tokens, with the cost.",
+  "version": "1.0.0",
+  "added": "0.46.0",
+  "categories": ["ai"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": ["Bootstrap CSS"]
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "token-usage.html",
+      "target": "token-usage.html",
+      "type": "registry:component"
+    },
+    {
+      "path": "token-usage.css",
+      "target": "token-usage.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "token-usage.js",
+      "target": "token-usage.js",
+      "type": "registry:script"
+    }
+  ]
+}

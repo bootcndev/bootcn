@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/registry-item.schema.json",
+  "name": "tool-call",
+  "type": "registry:ui",
+  "title": "Tool call",
+  "description": "A collapsible row for each tool an AI agent calls: name, a one-line summary, running, done or failed, the time it took, and its input and output.",
+  "version": "1.0.0",
+  "added": "0.46.0",
+  "categories": ["ai"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "compatibility": {
+    "bootstrap": "5.3",
+    "platform": ["Bootstrap CSS"]
+  },
+  "license": "MIT",
+  "files": [
+    {
+      "path": "tool-call.html",
+      "target": "tool-call.html",
+      "type": "registry:component"
+    },
+    {
+      "path": "tool-call.css",
+      "target": "tool-call.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "tool-call.js",
+      "target": "tool-call.js",
+      "type": "registry:script"
+    }
+  ]
+}

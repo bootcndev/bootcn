@@ -1,0 +1,75 @@
+<section
+  class="bootcn-agent-run"
+  data-bootcn-agent-run
+  data-status="running"
+  aria-labelledby="bootcn-agent-run-title"
+>
+  <header class="bootcn-agent-run__header">
+    <div>
+      <h2 class="bootcn-agent-run__title" id="bootcn-agent-run-title">Refund for order #10482</h2>
+      <p class="bootcn-agent-run__meta">
+        Support agent ·
+        <span class="bootcn-agent-run__state" data-bootcn-agent-run-state>Running</span>
+        · <span data-bootcn-agent-run-time>14 s</span>
+      </p>
+    </div>
+    <button
+      type="button"
+      class="btn bootcn-button bootcn-button--outline bootcn-button--sm"
+      data-bootcn-agent-run-stop
+    >
+      Stop
+    </button>
+  </header>
+  <ol class="bootcn-agent-run__steps" data-bootcn-agent-run-steps>
+    <li class="bootcn-agent-run__step" data-kind="thought" data-status="done">
+      <span class="bootcn-agent-run__marker" aria-hidden="true"></span>
+      <div class="bootcn-agent-run__content">
+        <span class="visually-hidden" data-bootcn-agent-run-step-state>Done:</span>
+        <p class="bootcn-agent-run__step-title">Read the customer's message</p>
+        <p class="bootcn-agent-run__detail">
+          The parcel arrived damaged; they ask for a refund, not a replacement.
+        </p>
+      </div>
+      <span class="bootcn-agent-run__time">2 s</span>
+    </li>
+    <li class="bootcn-agent-run__step" data-kind="tool" data-status="done">
+      <span class="bootcn-agent-run__marker" aria-hidden="true"></span>
+      <div class="bootcn-agent-run__content">
+        <span class="visually-hidden" data-bootcn-agent-run-step-state>Done:</span>
+        <p class="bootcn-agent-run__step-title">Looked up the order</p>
+        <p class="bootcn-agent-run__detail"><code>search_orders</code> found #10482, €240.00.</p>
+      </div>
+      <span class="bootcn-agent-run__time">0.8 s</span>
+    </li>
+    <li class="bootcn-agent-run__step" data-kind="tool" data-status="done">
+      <span class="bootcn-agent-run__marker" aria-hidden="true"></span>
+      <div class="bootcn-agent-run__content">
+        <span class="visually-hidden" data-bootcn-agent-run-step-state>Done:</span>
+        <p class="bootcn-agent-run__step-title">Checked the refund policy</p>
+        <p class="bootcn-agent-run__detail">Damaged items get a full refund within 30 days.</p>
+      </div>
+      <span class="bootcn-agent-run__time">1.1 s</span>
+    </li>
+    <li class="bootcn-agent-run__step" data-kind="waiting" data-status="running">
+      <span class="bootcn-agent-run__marker" aria-hidden="true"></span>
+      <div class="bootcn-agent-run__content">
+        <span class="visually-hidden" data-bootcn-agent-run-step-state>In progress:</span>
+        <p class="bootcn-agent-run__step-title">Waiting for your approval</p>
+        <p class="bootcn-agent-run__detail">Refunds over €100 need a person to approve them.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="visually-hidden" role="status" data-bootcn-agent-run-announce></p>
+  <template data-bootcn-agent-run-template>
+    <li class="bootcn-agent-run__step">
+      <span class="bootcn-agent-run__marker" aria-hidden="true"></span>
+      <div class="bootcn-agent-run__content">
+        <span class="visually-hidden" data-bootcn-agent-run-step-state></span>
+        <p class="bootcn-agent-run__step-title"></p>
+        <p class="bootcn-agent-run__detail"></p>
+      </div>
+      <span class="bootcn-agent-run__time"></span>
+    </li>
+  </template>
+</section>

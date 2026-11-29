@@ -1,0 +1,61 @@
+<section
+  class="bootcn-usage"
+  data-bootcn-usage
+  data-limit="200000"
+  data-input="31400"
+  data-output="9600"
+  data-cached="7200"
+  data-cost="0.42"
+  data-currency="USD"
+  aria-labelledby="bootcn-usage-title"
+>
+  <header class="bootcn-usage__header">
+    <h2 class="bootcn-usage__title" id="bootcn-usage-title">Usage</h2>
+    <p class="bootcn-usage__cost">
+      <span class="visually-hidden">Cost: </span><span data-bootcn-usage-cost>$0.42</span>
+    </p>
+  </header>
+  <div class="bootcn-usage__context">
+    <p class="bootcn-usage__row">
+      <span id="bootcn-usage-context">Context window</span>
+      <span data-bootcn-usage-total>48.2K of 200K tokens</span>
+    </p>
+    <div
+      class="bootcn-usage__meter"
+      role="meter"
+      aria-labelledby="bootcn-usage-context"
+      aria-valuemin="0"
+      aria-valuemax="200000"
+      aria-valuenow="48200"
+      aria-valuetext="48,200 of 200,000 tokens (24%)"
+      data-bootcn-usage-meter
+    >
+      <span class="bootcn-usage__segment bootcn-usage__segment--input" style="width: 15.7%"></span>
+      <span class="bootcn-usage__segment bootcn-usage__segment--output" style="width: 4.8%"></span>
+      <span class="bootcn-usage__segment bootcn-usage__segment--cached" style="width: 3.6%"></span>
+    </div>
+  </div>
+  <dl class="bootcn-usage__list">
+    <div>
+      <dt>
+        <span class="bootcn-usage__swatch bootcn-usage__swatch--input" aria-hidden="true"></span
+        >Input
+      </dt>
+      <dd data-bootcn-usage-value="input">31.4K</dd>
+    </div>
+    <div>
+      <dt>
+        <span class="bootcn-usage__swatch bootcn-usage__swatch--output" aria-hidden="true"></span
+        >Output
+      </dt>
+      <dd data-bootcn-usage-value="output">9.6K</dd>
+    </div>
+    <div>
+      <dt>
+        <span class="bootcn-usage__swatch bootcn-usage__swatch--cached" aria-hidden="true"></span
+        >Cached
+      </dt>
+      <dd data-bootcn-usage-value="cached">7.2K</dd>
+    </div>
+  </dl>
+</section>

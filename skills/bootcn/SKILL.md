@@ -1,6 +1,6 @@
 ---
 name: bootcn
-description: Build Bootstrap 5.3 interfaces with Bootcn, the copy-paste library of accessible components, blocks and page templates in plain HTML, CSS and vanilla JavaScript, with React and Vue components. Use when the user works on a Bootstrap, plain HTML, PHP, Laravel (Blade), React or Vue project and wants UI such as dialogs, data tables, forms, dashboards, charts, chat, calendars or full pages, mentions Bootcn or bootcn.dev, or has a bootcn.json in the project.
+description: Build Bootstrap 5.3 interfaces with Bootcn, the copy-paste library of accessible components, blocks and page templates in plain HTML, CSS and vanilla JavaScript, with React and Vue components. Use when the user works on a Bootstrap, plain HTML, PHP, Laravel (Blade), React or Vue project and wants UI such as dialogs, data tables, forms, dashboards, charts, chat, AI agent screens (approvals, tool calls, run timelines, token usage, MCP servers), calendars or full pages, mentions Bootcn or bootcn.dev, or has a bootcn.json in the project.
 ---
 
 # Bootcn

@@ -10,7 +10,7 @@ installed as editable source files that you own: HTML, CSS and JavaScript,
 Blade views in Laravel, or `.tsx` and `.vue` components in React and Vue.
 Plain HTML and PHP sites need no jQuery, bundler or Node.js at runtime.
 
-> **Status:** early (0.x). 137 components, 55 blocks (authentication, dashboard, navigation, marketing, blog, commerce, communication, charts, AI chat), admin dashboard, analytics dashboard, landing page, settings, e-commerce, CRM and SaaS templates and design
+> **Status:** early (0.x). 143 components, 56 blocks (authentication, dashboard, navigation, marketing, blog, commerce, communication, charts, AI chat and AI agents), admin dashboard, analytics dashboard, landing page, settings, e-commerce, CRM and SaaS templates and design
 > tokens, with a Tailwind-like look built on Bootstrap. The CLI is on
 > [npm](https://www.npmjs.com/package/bootcn); documentation, live previews and
 > the registry are at <https://bootcn.dev/>. News: [@bootcndev](https://x.com/bootcndev) on X.
@@ -66,9 +66,12 @@ and any docs page as Markdown by adding `.md` to its address. See
 | `soft`                 | theme | CSS           | Bootstrap CSS             | `tokens`                                                            |
 | `accordion`            | ui    | HTML, CSS     | Bootstrap CSS + JS bundle | —                                                                   |
 | `action-sheet`         | ui    | HTML, CSS     | Bootstrap CSS + JS bundle | `button`                                                            |
+| `agent-plan`           | ui    | HTML, CSS, JS | Bootstrap CSS             | —                                                                   |
+| `agent-run`            | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`                                                            |
 | `alert-dialog`         | ui    | HTML, CSS, JS | Bootstrap CSS + JS bundle | `dialog`, `button`                                                  |
 | `alert`                | ui    | HTML, CSS     | Bootstrap CSS + JS bundle | —                                                                   |
 | `animated-button`      | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`                                                            |
+| `approval-request`     | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`                                                            |
 | `aspect-ratio`         | ui    | HTML, CSS     | Bootstrap CSS             | —                                                                   |
 | `audio-player`         | ui    | HTML, CSS, JS | Bootstrap CSS             | —                                                                   |
 | `aurora`               | ui    | HTML, CSS     | Bootstrap CSS             | `button`                                                            |
@@ -139,6 +142,7 @@ and any docs page as Markdown by adding `.md` to its address. See
 | `location-pin`         | ui    | HTML, CSS     | Bootstrap CSS             | —                                                                   |
 | `map-embed`            | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`                                                            |
 | `marquee`              | ui    | HTML, CSS, JS | Bootstrap CSS             | —                                                                   |
+| `mcp-servers`          | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`, `switch`                                                  |
 | `menubar`              | ui    | HTML, CSS, JS | Bootstrap CSS             | `dropdown`                                                          |
 | `meter`                | ui    | HTML, CSS     | Bootstrap CSS             | —                                                                   |
 | `modal`                | ui    | HTML, CSS, JS | Bootstrap CSS + JS bundle | `dialog`, `button`, `input`                                         |
@@ -193,6 +197,8 @@ and any docs page as Markdown by adding `.md` to its address. See
 | `toaster`              | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`                                                            |
 | `toggle-group`         | ui    | HTML, CSS     | Bootstrap CSS             | `toggle`                                                            |
 | `toggle`               | ui    | HTML, CSS     | Bootstrap CSS             | —                                                                   |
+| `token-usage`          | ui    | HTML, CSS, JS | Bootstrap CSS             | —                                                                   |
+| `tool-call`            | ui    | HTML, CSS, JS | Bootstrap CSS             | —                                                                   |
 | `toolbar`              | ui    | HTML, CSS, JS | Bootstrap CSS             | —                                                                   |
 | `tooltip`              | ui    | HTML, CSS, JS | Bootstrap CSS + JS bundle | `button`                                                            |
 | `tour`                 | ui    | HTML, CSS, JS | Bootstrap CSS             | `button`                                                            |
@@ -214,6 +220,7 @@ pages. `bootcn add` installs the components a block or template uses.
 | Item                   | Type     | Files                | Requires                  | Depends on                                                                                                                                                                                                                                                                                                 |
 | ---------------------- | -------- | -------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `activity-feed`        | block    | HTML, CSS            | Bootstrap CSS             | `card`, `avatar`                                                                                                                                                                                                                                                                                           |
+| `agent-session`        | block    | HTML, CSS, JS        | Bootstrap CSS             | `agent-run`, `tool-call`, `approval-request`, `agent-plan`, `token-usage`, `button`                                                                                                                                                                                                                        |
 | `ai-chat`              | block    | HTML, CSS, JS        | Bootstrap CSS             | `conversation`, `prompt-input`, `button`                                                                                                                                                                                                                                                                   |
 | `api-keys`             | block    | HTML, CSS, JS        | Bootstrap CSS + JS bundle | `button`, `badge`, `table`, `input`, `select`, `dialog`, `modal`, `alert-dialog`                                                                                                                                                                                                                           |
 | `app-navbar`           | block    | HTML, CSS            | Bootstrap CSS + JS bundle | `user-menu`, `input`                                                                                                                                                                                                                                                                                       |

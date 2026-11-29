@@ -37,45 +37,42 @@ const showcase = [
 const latest = [
   [
     {
-      name: 'aurora',
-      kind: 'components',
-      title: 'Aurora background',
-      text: 'Soft, slowly drifting light behind a hero, in your colours, with no JavaScript.',
+      name: 'agent-session',
+      kind: 'blocks',
+      title: 'Agent session',
+      text: 'An AI agent at work: its run, tool calls, plan and token usage. Approve the refund.',
     },
     {
-      name: 'event-calendar',
-      kind: 'blocks',
-      title: 'Event calendar',
-      text: 'Month, week and day views, colour-coded calendars, overlaps side by side, add and edit.',
+      name: 'mcp-servers',
+      kind: 'components',
+      title: 'MCP servers',
+      text: 'The tools your agent can use, with status, sign-in and reconnect.',
     },
   ],
   [
     {
-      name: 'glow-card',
+      name: 'approval-request',
       kind: 'components',
-      title: 'Glow card',
-      text: 'A light that follows the pointer and lights up the border.',
+      title: 'Approval request',
+      text: 'A person approves, always allows or denies what the agent wants to do.',
     },
     {
-      name: 'number-ticker',
+      name: 'token-usage',
       kind: 'components',
-      title: 'Number ticker',
-      text: 'Numbers that count up as they scroll into view, read once by screen readers.',
+      title: 'Token usage',
+      text: 'The context window by input, output and cached tokens, and the cost.',
     },
   ],
 ];
 
 const alsoNew = [
+  { text: 'Tool call', href: '/components/tool-call' },
+  { text: 'Agent run', href: '/components/agent-run' },
+  { text: 'Agent plan', href: '/components/agent-plan' },
   { text: 'React components (20)', href: '/guide/react' },
   { text: 'Vue components (20)', href: '/guide/vue' },
-  { text: 'Border beam', href: '/components/border-beam' },
-  { text: 'Gradient text', href: '/components/gradient-text' },
-  { text: 'Scroll reveal', href: '/components/scroll-reveal' },
-  { text: 'Recent purchase', href: '/components/recent-purchase' },
-  { text: 'Floating tab bar', href: '/components/tab-bar' },
-  { text: 'Colour palette', href: '/themes/#colour-palette' },
-  { text: 'Chat', href: '/blocks/chat' },
-  { text: 'Email inbox', href: '/blocks/email-inbox' },
+  { text: 'Aurora background', href: '/components/aurora' },
+  { text: 'Event calendar', href: '/blocks/event-calendar' },
 ];
 
 const live = [
@@ -149,7 +146,7 @@ const features = [
       />
       <a class="bootcn-landing__pill" :href="withBase('/changelog')">
         <span class="bootcn-landing__pill-tag">New</span>
-        20 React and Vue components: data table, date picker, combobox and more
+        AI agents: approvals, tool calls, plans and token usage
         <span aria-hidden="true">→</span>
       </a>
       <h1 id="bootcn-landing-title" class="bootcn-landing__title">
@@ -220,8 +217,8 @@ const features = [
       <div class="bootcn-landing__heading">
         <h2 id="bootcn-landing-new">New in Bootcn</h2>
         <p>
-          Light, motion and colour for your pages, with no library and calm under reduced motion,
-          next to calendars, messaging and mail for your app.
+          The screens around AI agents: what they do, what they plan, what they cost and what they
+          need a person to approve. Plus 20 React and Vue components.
         </p>
       </div>
       <div class="bootcn-landing__new">
