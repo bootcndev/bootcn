@@ -227,6 +227,7 @@ export default defineConfig({
           { text: 'Installation', link: '/guide/installation' },
           { text: 'CLI', link: '/guide/cli' },
           { text: 'Configuration', link: '/guide/configuration' },
+          { text: 'Registries', link: '/guide/registries' },
           { text: 'Theming', link: '/guide/theming' },
           { text: 'Dark mode', link: '/guide/dark-mode' },
           { text: 'Right to left', link: '/guide/rtl' },

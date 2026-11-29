@@ -65,6 +65,10 @@ npx bootcn@latest add dialog data-table
   JavaScript; write the markup from the item's page as JSX or a template.
   Guides: https://bootcn.dev/guide/react and https://bootcn.dev/guide/vue.
 
+- Other registries: `bootcn.json` can name more registries by scope
+  (`"registries": { "@acme": "https://…" }`); their items are added as
+  `@acme/item`. See https://bootcn.dev/guide/registries.
+
 ## Use an installed item
 
 1. Load Bootstrap 5.3 CSS (and the Bootstrap JS bundle when the item's

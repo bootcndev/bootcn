@@ -12,6 +12,7 @@ import type { Context } from '../context.js';
 import { CliError } from '../errors.js';
 import type { Output } from '../io.js';
 import { targetPath } from '../installer.js';
+import { Registries } from '../registries.js';
 import { RegistryClient, parseRegistryLocation } from '../registry.js';
 import { installItems } from './add.js';
 
@@ -131,13 +132,18 @@ async function projectConfig(ctx: Context): Promise<Config | null> {
   }
 }
 
-function client(ctx: Context, config: Config | null): RegistryClient {
+function client(ctx: Context, config: Config | null): Registries {
   const location = ctx.registry
     ? parseRegistryLocation(ctx.registry, ctx.launchDir)
     : config
       ? parseRegistryLocation(config.registry, ctx.root)
       : parseRegistryLocation(DEFAULT_REGISTRY, ctx.root);
-  return new RegistryClient(location, ctx.fetch);
+  return new Registries(
+    new RegistryClient(location, ctx.fetch),
+    config?.registries ?? {},
+    ctx.root,
+    ctx.fetch,
+  );
 }
 
 function stringArg(args: Record<string, unknown>, key: string): string {
@@ -157,8 +163,14 @@ async function callTool(
   const registry = client(ctx, config);
 
   if (name === 'list_items' || name === 'search_items') {
-    const index = await registry.getIndex();
-    let items = index.items;
+    // Bootcn's items, then those of the registries in bootcn.json ("@acme/card").
+    let items = (await registry.getIndex()).items;
+    for (const scope of registry.scopes()) {
+      const scoped = await registry.getIndex(scope);
+      items = items.concat(
+        scoped.items.map((item) => ({ ...item, name: `${scope}/${item.name}` })),
+      );
+    }
     if (name === 'list_items' && typeof args.type === 'string') {
       const type = TYPES[args.type];
       if (!type)

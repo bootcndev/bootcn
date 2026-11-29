@@ -21,9 +21,13 @@ export async function diffCommand(ctx: Context, names: readonly string[]): Promi
 
   let selected = [...new Set(names)];
   if (selected.length === 0) {
-    const index = await client.getIndex();
-    for (const item of index.items) {
-      if ((await installState(ctx.root, config, item)) !== 'missing') selected.push(item.name);
+    for (const scope of [null, ...client.scopes()]) {
+      const index = await client.getIndex(scope);
+      for (const item of index.items) {
+        if ((await installState(ctx.root, config, item)) !== 'missing') {
+          selected.push(scope ? `${scope}/${item.name}` : item.name);
+        }
+      }
     }
     if (selected.length === 0) {
       out.info(`Nothing from the registry is installed yet. Run "${BRAND} add <item>".`);
@@ -45,7 +49,7 @@ export async function diffCommand(ctx: Context, names: readonly string[]): Promi
       const info = await lstat(absPath).catch(() => null);
       if (!info) {
         missing += 1;
-        out.info(`${item.name}: ${relPath} is not installed`);
+        out.info(`${name}: ${relPath} is not installed`);
         continue;
       }
       const installed = await readFile(absPath, 'utf8');
@@ -62,7 +66,7 @@ export async function diffCommand(ctx: Context, names: readonly string[]): Promi
           installed,
           expected,
           'your copy',
-          `${item.name}@${item.version ?? 'unversioned'}`,
+          `${name}@${item.version ?? 'unversioned'}`,
         ),
       );
     }

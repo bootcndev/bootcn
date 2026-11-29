@@ -9,11 +9,19 @@ import {
   planInstall,
   targetPath,
 } from '../installer.js';
+import { Registries } from '../registries.js';
 import { RegistryClient, type RegistryItem, parseRegistryLocation } from '../registry.js';
 import { resolveItems } from '../resolver.js';
 
-/** Registry client for a project: --registry wins, then bootcn.json. */
-export function clientFor(ctx: Context, config: Config | null): RegistryClient {
+/**
+ * The project's registries: Bootcn's (--registry wins, then bootcn.json) and
+ * the ones named under "registries" in bootcn.json.
+ */
+export function clientFor(ctx: Context, config: Config | null): Registries {
+  return new Registries(mainClient(ctx, config), config?.registries ?? {}, ctx.root, ctx.fetch);
+}
+
+function mainClient(ctx: Context, config: Config | null): RegistryClient {
   const location = ctx.registry
     ? parseRegistryLocation(ctx.registry, ctx.launchDir)
     : config
@@ -32,11 +40,12 @@ const STATUS_LABEL: Record<PlannedFile['status'], string> = {
 
 function printPlan(
   ctx: Context,
+  client: Registries,
   items: readonly RegistryItem[],
   plan: readonly PlannedFile[],
 ): void {
   const { out } = ctx;
-  out.info(`Items: ${items.map((item) => item.name).join(', ')}`);
+  out.info(`Items: ${items.map((item) => client.qualifiedName(item)).join(', ')}`);
   out.info('Files:');
   for (const file of plan) {
     const note = file.status === 'conflict' ? '  (differs from the registry)' : '';
@@ -50,6 +59,12 @@ function printPlan(
     out.info(`External dependencies to install yourself: ${external.join(', ')}`);
   if (plan.some((file) => file.type === 'registry:script' || file.type === 'registry:lib')) {
     out.info('Note: installed JavaScript runs in your application. Review it like your own code.');
+  }
+  const others = [...new Set(items.map((item) => client.scopeOf(item)).filter(Boolean))];
+  for (const scope of others) {
+    out.info(
+      `Note: items from ${scope} come from ${client.client(scope).location.display}, not from ${BRAND}. Review them before you use them.`,
+    );
   }
 }
 
@@ -213,7 +228,7 @@ function printReport(ctx: Context, report: InstallReport): void {
 async function withFramework(
   ctx: Context,
   config: Config,
-  client: RegistryClient,
+  client: Registries,
   items: RegistryItem[],
   requested: readonly string[],
 ): Promise<RegistryItem[]> {
@@ -223,8 +238,9 @@ async function withFramework(
   const missing: string[] = [];
   const result: RegistryItem[] = [];
   for (const item of items) {
-    const overlay = await client.getOverlay(framework, item.name);
-    if (!overlay && requested.includes(item.name)) missing.push(item.name);
+    const overlay = await client.getOverlay(framework, item);
+    const name = client.qualifiedName(item);
+    if (!overlay && requested.includes(name)) missing.push(name);
     const files = item.files.filter(
       (file) => file.type !== 'registry:component' && file.type !== 'registry:page',
     );
@@ -249,13 +265,13 @@ async function withFramework(
 export async function installItems(
   ctx: Context,
   config: Config,
-  client: RegistryClient,
+  client: Registries,
   names: readonly string[],
 ): Promise<number> {
   const resolved = await resolveItems(names, (name) => client.getItem(name));
   const items = await withFramework(ctx, config, client, resolved, names);
   const plan = await planInstall(ctx.root, config, items);
-  printPlan(ctx, items, plan);
+  printPlan(ctx, client, items, plan);
 
   if (ctx.dryRun) {
     ctx.out.info('');

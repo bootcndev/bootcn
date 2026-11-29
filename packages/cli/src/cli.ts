@@ -105,7 +105,7 @@ export async function run(argv: readonly string[], deps: RunDeps = {}): Promise<
   program
     .command('add')
     .description('install one or more items and their dependencies')
-    .argument('<names...>', 'item names, e.g. button dialog')
+    .argument('<names...>', 'item names, e.g. button dialog, or @scope/item from another registry')
     .action(async (names: string[], _options: unknown, command: Command) => {
       exitCode = await addCommand(buildContext(command.optsWithGlobals<GlobalOptions>()), names);
     });
@@ -137,7 +137,7 @@ export async function run(argv: readonly string[], deps: RunDeps = {}): Promise<
   program
     .command('info')
     .description('show details about an item')
-    .argument('<name>', 'item name')
+    .argument('<name>', 'item name, or @scope/item')
     .action(async (name: string, _options: unknown, command: Command) => {
       exitCode = await infoCommand(buildContext(command.optsWithGlobals<GlobalOptions>()), name);
     });

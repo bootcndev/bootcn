@@ -485,6 +485,14 @@ The App UI pack.
 
 ## CLI
 
+### 0.9.0
+
+- Other registries: name them in `bootcn.json` under `registries`
+  (`"@acme": "https://…"`) and add their items as `@acme/item`. Dependencies
+  without a scope come from Bootcn's registry, so team items can build on
+  Bootcn's. `list`, `info`, `diff` and the MCP server include them, and `add`
+  says which items do not come from Bootcn. See the new Registries guide.
+
 ### 0.8.1
 
 - `add` in React and Vue projects lists the npm packages a component

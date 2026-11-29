@@ -52,29 +52,45 @@ export async function listCommand(ctx: Context): Promise<number> {
   const config = await loadOptionalConfig(ctx);
   const client = clientFor(ctx, config);
   const index = await client.getIndex();
-
   ctx.out.info(`Registry: ${index.name} ${index.version} (${client.location.display})`);
-  const types = [
-    ...new Set([...Object.keys(TYPE_TITLES), ...index.items.map((item) => item.type)]),
-  ];
-  for (const type of types) {
-    const items = index.items
-      .filter((item) => item.type === type)
-      .sort((a, b) => a.name.localeCompare(b.name));
-    if (items.length === 0) continue;
+  await printItems(ctx, config, index.items, '');
+
+  // Registries named in bootcn.json: their items are added as "@scope/item".
+  for (const scope of client.scopes()) {
+    const scoped = await client.getIndex(scope);
     ctx.out.info('');
-    ctx.out.info(`${TYPE_TITLES[type] ?? type}:`);
-    const width = Math.max(...items.map((item) => item.name.length));
-    for (const item of items) {
-      const state = config ? await installState(ctx.root, config, item) : 'missing';
-      const mark = state === 'installed' ? '✔' : state === 'partial' ? '◐' : ' ';
-      const suffix = state === 'partial' ? ' (partially installed)' : '';
-      ctx.out.info(`  ${mark} ${item.name.padEnd(width)}  ${item.description}${suffix}`);
-    }
+    ctx.out.info(
+      `Registry ${scope}: ${scoped.name} ${scoped.version} (${client.client(scope).location.display})`,
+    );
+    await printItems(ctx, config, scoped.items, `${scope}/`);
   }
   if (config) {
     ctx.out.info('');
     ctx.out.info('✔ installed in this project');
   }
   return EXIT.ok;
+}
+
+async function printItems(
+  ctx: Context,
+  config: Config | null,
+  all: readonly IndexItem[],
+  prefix: string,
+): Promise<void> {
+  const types = [...new Set([...Object.keys(TYPE_TITLES), ...all.map((item) => item.type)])];
+  for (const type of types) {
+    const items = all
+      .filter((item) => item.type === type)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    if (items.length === 0) continue;
+    ctx.out.info('');
+    ctx.out.info(`${TYPE_TITLES[type] ?? type}:`);
+    const width = Math.max(...items.map((item) => prefix.length + item.name.length));
+    for (const item of items) {
+      const state = config ? await installState(ctx.root, config, item) : 'missing';
+      const mark = state === 'installed' ? '✔' : state === 'partial' ? '◐' : ' ';
+      const suffix = state === 'partial' ? ' (partially installed)' : '';
+      ctx.out.info(`  ${mark} ${(prefix + item.name).padEnd(width)}  ${item.description}${suffix}`);
+    }
+  }
 }

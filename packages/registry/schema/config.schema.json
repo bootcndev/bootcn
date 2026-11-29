@@ -7,9 +7,29 @@
   "additionalProperties": false,
   "required": ["registry", "style", "bootstrap", "paths"],
   "properties": {
-    "$schema": { "type": "string", "format": "uri-reference" },
-    "registry": { "type": "string", "minLength": 1 },
-    "style": { "type": "string", "minLength": 1 },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "registry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "registries": {
+      "type": "object",
+      "description": "Other registries, by scope: \"@acme\": an https URL or a local directory. Their items are added as \"@acme/item\".",
+      "propertyNames": {
+        "pattern": "^@[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "style": {
+      "type": "string",
+      "minLength": 1
+    },
     "bootstrap": {
       "type": "string",
       "pattern": "^[56]\\.\\d+(?:\\.\\d+)?$",
@@ -24,10 +44,18 @@
       "additionalProperties": false,
       "required": ["components", "css", "js", "lib"],
       "properties": {
-        "components": { "$ref": "#/$defs/safePath" },
-        "css": { "$ref": "#/$defs/safePath" },
-        "js": { "$ref": "#/$defs/safePath" },
-        "lib": { "$ref": "#/$defs/safePath" },
+        "components": {
+          "$ref": "#/$defs/safePath"
+        },
+        "css": {
+          "$ref": "#/$defs/safePath"
+        },
+        "js": {
+          "$ref": "#/$defs/safePath"
+        },
+        "lib": {
+          "$ref": "#/$defs/safePath"
+        },
         "pages": {
           "$ref": "#/$defs/safePath",
           "description": "Where registry:page files (templates) go. Omit to use the project root."

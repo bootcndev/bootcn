@@ -676,3 +676,101 @@ describe('Laravel projects', () => {
     expect(result.output).toContain("Route::view('/admin-dashboard', 'bootcn.admin-dashboard');");
   });
 });
+
+describe('other registries (@scope/item)', () => {
+  const NOTICE = {
+    name: 'notice',
+    type: 'registry:ui',
+    title: 'Notice',
+    description: 'A team notice built on the button.',
+    version: '1.0.0',
+    registryDependencies: ['button'],
+    files: [
+      {
+        path: 'notice.html',
+        target: 'notice.html',
+        type: 'registry:component',
+        content: '<div class="acme-notice">Hello</div>\n',
+      },
+      {
+        path: 'notice.css',
+        target: 'notice.css',
+        type: 'registry:style',
+        content: '.acme-notice { padding: 1rem; }\n',
+      },
+    ],
+  };
+
+  async function projectWithAcme(): Promise<string> {
+    const root = await initProject();
+    await writeFiles(root, {
+      'acme/index.json': JSON.stringify({
+        name: 'acme',
+        version: '2.1.0',
+        items: [
+          {
+            name: 'notice',
+            type: 'registry:ui',
+            title: 'Notice',
+            description: NOTICE.description,
+            version: '1.0.0',
+            files: [
+              { type: 'registry:component', target: 'notice.html' },
+              { type: 'registry:style', target: 'notice.css' },
+            ],
+          },
+        ],
+      }),
+      'acme/r/notice.json': JSON.stringify(NOTICE),
+    });
+    const config = JSON.parse(await read(root, 'bootcn.json')) as Record<string, unknown>;
+    config.registries = { '@acme': './acme' };
+    await writeFiles(root, { 'bootcn.json': `${JSON.stringify(config, null, 2)}\n` });
+    return root;
+  }
+
+  it('adds @acme/notice from its registry, with Bootcn dependencies from Bootcn', async () => {
+    const root = await projectWithAcme();
+    const add = await runCli(['add', '@acme/notice', '--yes', '--cwd', root]);
+    expect(add.code, add.output).toBe(EXIT.ok);
+    expect(add.output).toMatch(/Items: .*button.*@acme\/notice/);
+    expect(add.output).toMatch(/Note: items from @acme come from .*acme, not from bootcn/);
+    expect(await read(root, 'components/ui/notice.html')).toBe(NOTICE.files[0]!.content);
+    expect(await read(root, 'assets/css/notice.css')).toBe(NOTICE.files[1]!.content);
+    expect(await exists(resolve(root, 'components/ui/button.html'))).toBe(true);
+
+    const list = await runCli(['list', '--cwd', root]);
+    expect(list.code, list.output).toBe(EXIT.ok);
+    expect(list.output).toMatch(/Registry @acme: acme 2\.1\.0/);
+    expect(list.output).toMatch(/✔ @acme\/notice/);
+
+    const info = await runCli(['info', '@acme/notice', '--cwd', root]);
+    expect(info.output).toMatch(/Notice \(@acme\/notice\) 1\.0\.0/);
+    expect(info.output).toMatch(/From: .*acme/);
+
+    await writeFiles(root, { 'assets/css/notice.css': '.acme-notice { padding: 2rem; }\n' });
+    const diff = await runCli(['diff', '--cwd', root]);
+    expect(diff.output).toMatch(/registry\/assets\/css\/notice\.css/);
+    expect(diff.output).toMatch(/@acme\/notice@1\.0\.0/);
+  });
+
+  it('says which registry is missing, and rejects a scope without an item', async () => {
+    const root = await projectWithAcme();
+    const missing = await runCli(['add', '@other/card', '--yes', '--cwd', root]);
+    expect(missing.code).toBe(EXIT.user);
+    expect(missing.output).toMatch(/No registry named "@other" in bootcn\.json/);
+    const bad = await runCli(['add', '@acme', '--yes', '--cwd', root]);
+    expect(bad.code).toBe(EXIT.user);
+    expect(bad.output).toMatch(/not a valid item name/);
+  });
+
+  it('refuses a registries key that is not a scope', async () => {
+    const root = await initProject();
+    const config = JSON.parse(await read(root, 'bootcn.json')) as Record<string, unknown>;
+    config.registries = { acme: './acme' };
+    await writeFiles(root, { 'bootcn.json': JSON.stringify(config) });
+    const result = await runCli(['list', '--cwd', root]);
+    expect(result.code).toBe(EXIT.user);
+    expect(result.output).toMatch(/bootcn\.json is invalid/);
+  });
+});

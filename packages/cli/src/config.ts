@@ -25,6 +25,8 @@ export function componentFramework(config: Config): ComponentFramework | null {
 export interface Config {
   $schema?: string;
   registry: string;
+  /** Other registries by scope ("@acme"), for "@acme/item" names. */
+  registries?: Record<string, string>;
   style: string;
   bootstrap: string;
   /** Laravel: Blade views for components and pages. Absent: plain HTML/PHP. */

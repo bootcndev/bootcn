@@ -29,6 +29,10 @@ In a React or Vue project (`react`, `next`, `vue` or `nuxt` in
 `src/components/ui`, with their CSS and JavaScript in `src/bootcn`. See
 <https://bootcn.dev/guide/react> and <https://bootcn.dev/guide/vue>.
 
+Add items from your team's own registry as `@scope/item`, after naming it
+in `bootcn.json` (`"registries": { "@acme": "https://ui.acme.dev/r" }`). See
+<https://bootcn.dev/guide/registries>.
+
 Components come from the hosted registry at
 <https://bootcn.dev>. Pin a version with
 `--registry https://bootcn.dev/v/0.3.0` (stored in

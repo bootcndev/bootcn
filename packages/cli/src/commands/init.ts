@@ -29,6 +29,7 @@ import {
 } from '../project.js';
 import { RegistryClient, parseRegistryLocation, registryConfigValue } from '../registry.js';
 import { installItems } from './add.js';
+import { Registries } from '../registries.js';
 
 const PATH_LABELS: Record<PathKey, string> = {
   components: 'Where should component snippets (HTML, PHP or Blade) go?',
@@ -215,7 +216,7 @@ export async function initCommand(ctx: Context, options: InitOptions = {}): Prom
       style,
     ),
   );
-  const client = new RegistryClient(location, ctx.fetch);
+  const client = new Registries(new RegistryClient(location, ctx.fetch), {}, ctx.root, ctx.fetch);
 
   if (ctx.dryRun) {
     out.info(`Would write ${CONFIG_FILE}:`);

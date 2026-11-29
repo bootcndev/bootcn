@@ -16,7 +16,9 @@ export async function infoCommand(ctx: Context, name: string): Promise<number> {
   const item = await client.getItem(name);
   const { out } = ctx;
 
-  out.info(`${item.title} (${item.name}) ${item.version ?? ''}`.trim());
+  const scope = client.scopeOf(item);
+  out.info(`${item.title} (${client.qualifiedName(item)}) ${item.version ?? ''}`.trim());
+  if (scope) out.info(`From:          ${client.client(scope).location.display}`);
   out.info(item.description);
   out.info('');
   out.info(`Type:          ${item.type}`);

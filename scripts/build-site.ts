@@ -114,6 +114,7 @@ async function writeLlmsTxt(): Promise<void> {
     ],
     ['CLI', 'guide/cli', 'Commands, options, updating and exit codes.'],
     ['Configuration', 'guide/configuration', 'bootcn.json, paths and pinning a registry version.'],
+    ['Registries', 'guide/registries', 'Add @scope/item from other registries, and host your own.'],
     ['Theming', 'guide/theming', 'Design tokens and how to change them.'],
     ['Dark mode', 'guide/dark-mode', 'Color modes, saving the choice and a toggle.'],
     ['Translations', 'guide/i18n', 'window.Bootcn.messages and plurals for announced texts.'],
