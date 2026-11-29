@@ -40,7 +40,7 @@ for (const { kind, name } of previews) {
       // workflow makes one: skip it rather than fail every pull request.
       test.skip(
         !process.env.VISUAL_UPDATE &&
-          !existsSync(resolve(here, '__screenshots__', kind, `${name}-${variant.id}.png`)),
+          !existsSync(resolve(here, '__screenshots__', `${kind}-${name}-${variant.id}.png`)),
         'no baseline yet: run the Update visual baselines workflow',
       );
       // The same moment every run: today, clocks and relative times stay put.
